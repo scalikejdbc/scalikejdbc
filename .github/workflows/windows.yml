@@ -13,6 +13,6 @@ jobs:
         java-version: 17
         distribution: temurin
     - uses: coursier/cache-action@v9.0.1
-    - uses: sbt/setup-sbt@v1.5.15
+    - uses: sbt/setup-sbt@v1.5.16
     - run: rm project/sbt-pgp.sbt
     - run: sbt -v testFull
