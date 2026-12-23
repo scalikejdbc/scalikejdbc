@@ -468,7 +468,8 @@ trait DBConnection
     table: String
   ): ResultSet = {
     meta.getDatabaseProductName match {
-      case "MySQL" => {
+      // MariaDB Connector/J reports "MariaDB" when connected to a MariaDB server
+      case "MySQL" | "MariaDB" => {
         val catalog = if (schema == null || schema.isEmpty) {
           // If you pass null to catalog, MySQL returns all columns which named {table}
           // To avoid that, get using database from connection.
